@@ -37,6 +37,12 @@ const makeProduct = async (product) => {
   return response.data;
 };
 
+const getProductsBySellerId = async (id) => {
+  setAxiosHeader();
+  const response = await instance.get(SELLER.GET_BY_ID(id));
+  return response.data;
+};
+
 export {
   openShop,
   getProducts,
@@ -44,4 +50,5 @@ export {
   getProduct,
   editProduct,
   makeProduct,
+  getProductsBySellerId,
 };

@@ -50,6 +50,9 @@ const SELLER = {
     return `/seller/products/${productId}`;
   },
   CREATE: "/seller/products",
+  GET_BY_ID: (sellerId) => {
+    return `seller/${sellerId}/products`;
+  },
 };
 
 const ORDER = {

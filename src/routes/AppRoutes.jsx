@@ -16,6 +16,7 @@ import SellerDashboardPage from "@/pages/SellerDashboardPage";
 import OrderHistoryPage from "@/pages/OrderHistoryPage";
 import EditProductPage from "@/pages/EditProductPage";
 import CreateProductPage from "@/pages/CreateProductPage";
+import SellerStorePage from "@/pages/SellerStorePage";
 
 const AppRoutes = () => {
   return (
@@ -40,6 +41,7 @@ const AppRoutes = () => {
             element={<CreateProductPage />}
             path="/seller/products/create"
           />
+          <Route element={<SellerStorePage />} path="/seller/:id/products" />
         </Route>
       </Route>
 
