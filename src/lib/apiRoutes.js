@@ -53,6 +53,10 @@ const SELLER = {
   GET_BY_ID: (sellerId) => {
     return `seller/${sellerId}/products`;
   },
+  PROFILE: {
+    FETCH: "/seller/profile",
+    UPDATE: "/seller/profile",
+  },
 };
 
 const ORDER = {

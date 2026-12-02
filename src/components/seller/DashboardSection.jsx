@@ -36,6 +36,7 @@ const DashboardSection = () => {
               buttonVariants({ variant: "default" }),
               "cursor-pointer",
             )}
+            to="/seller/profile"
           >
             Edit Shop Profile
           </Link>

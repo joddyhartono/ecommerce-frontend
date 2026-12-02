@@ -23,7 +23,7 @@ const ProductsSection = ({ products }) => {
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <HeaderSection id={products[0]?.seller.id} />
+      <HeaderSection seller={products[0]?.seller} />
       <span className="text-sm text-muted-foreground">
         {products.length} products
       </span>

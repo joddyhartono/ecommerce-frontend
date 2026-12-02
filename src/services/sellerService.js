@@ -43,6 +43,18 @@ const getProductsBySellerId = async (id) => {
   return response.data;
 };
 
+const getProfile = async () => {
+  setAxiosHeader();
+  const response = await instance.get(SELLER.PROFILE.FETCH);
+  return response.data;
+};
+
+const editProfile = async (form) => {
+  setAxiosHeader();
+  const response = await instance.put(SELLER.PROFILE.UPDATE, form);
+  return response.data;
+};
+
 export {
   openShop,
   getProducts,
@@ -51,4 +63,6 @@ export {
   editProduct,
   makeProduct,
   getProductsBySellerId,
+  getProfile,
+  editProfile,
 };

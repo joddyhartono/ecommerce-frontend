@@ -24,7 +24,10 @@ const ProductCard = ({ id, image, name, price, seller, onDelete }) => {
             <>
               <span className="text-xs text-muted-foreground/70">by</span>
               <Avatar>
-                <AvatarImage src={seller?.image} alt={seller?.name} />
+                <AvatarImage
+                  src={toImageSrc(seller?.image)}
+                  alt={seller?.name}
+                />
                 <AvatarFallback>{getInitials(seller?.name)}</AvatarFallback>
               </Avatar>
             </>

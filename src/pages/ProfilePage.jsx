@@ -77,8 +77,8 @@ const ProfilePage = () => {
             return fileInputRef.current?.click();
           }}
         >
-          <AvatarImage src={toImageSrc(form.image)} alt={form.name} />
-          <AvatarFallback>{getInitials(form.name)}</AvatarFallback>
+          <AvatarImage src={toImageSrc(form.image)} alt={user?.name} />
+          <AvatarFallback>{getInitials(user?.name)}</AvatarFallback>
         </Avatar>
         <input
           type="file"
