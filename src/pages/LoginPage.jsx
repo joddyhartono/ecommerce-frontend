@@ -55,6 +55,7 @@ const LoginPage = () => {
     try {
       await login(form);
       navigate("/");
+      toast.success("Welcome back!");
     } catch (error) {
       toast.error(error.message);
     }

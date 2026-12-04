@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 const useProducts = () => {
   const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
   const [searchParams] = useSearchParams();
   const categoryId = searchParams.get("category");
   const search = searchParams.get("search");
@@ -13,6 +14,7 @@ const useProducts = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
+        setIsLoading(true);
         const data = await getProducts(categoryId, search);
         if (data) {
           setProducts(data);
@@ -23,6 +25,8 @@ const useProducts = () => {
         } else {
           toast.error("Something went wrong");
         }
+      } finally {
+        setIsLoading(false);
       }
     };
     fetchProducts();
@@ -31,6 +35,7 @@ const useProducts = () => {
   return {
     products,
     categoryId,
+    isLoading,
   };
 };
 

@@ -29,9 +29,11 @@ const authSlice = createSlice({
       state.user = {};
       state.token = "";
     });
+
     builder.addCase(updateProfileThunk.fulfilled, (state, action) => {
       state.user = action.payload;
     });
+
     builder.addCase(registerThunk.fulfilled, (state, action) => {
       state.user = action.payload.user;
       state.token = action.payload.token;
@@ -40,6 +42,7 @@ const authSlice = createSlice({
       state.user = {};
       state.token = "";
     });
+
     builder.addCase(openShopThunk.fulfilled, (state) => {
       state.user = { ...state.user, isSeller: true };
     });

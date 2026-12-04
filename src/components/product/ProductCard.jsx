@@ -19,8 +19,8 @@ const ProductCard = ({ id, image, name, price, seller, onDelete }) => {
           />
         </div>
         <h3 className="text-lg font-medium text-foreground">{name}</h3>
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-2">
-          {seller && (
+        {seller && (
+          <div className="flex flex-col lg:flex-row items-center justify-center gap-2">
             <>
               <span className="text-xs text-muted-foreground/70">by</span>
               <Avatar>
@@ -31,8 +31,8 @@ const ProductCard = ({ id, image, name, price, seller, onDelete }) => {
                 <AvatarFallback>{getInitials(seller?.name)}</AvatarFallback>
               </Avatar>
             </>
-          )}
-        </div>
+          </div>
+        )}
         <p className="text-sm text-muted-foreground">{toRupiah(price)}</p>
       </Link>
       {!seller && (
