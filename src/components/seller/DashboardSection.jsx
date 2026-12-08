@@ -12,9 +12,10 @@ import { cn } from "@/lib/utils";
 import ProductCard from "../product/ProductCard";
 import useSellerProducts from "@/hooks/useSellerProducts";
 import { Plus } from "lucide-react";
+import ProductCardSkeleton from "../product/ProductCardSkeleton";
 
 const DashboardSection = () => {
-  const { products, handleDelete } = useSellerProducts();
+  const { products, handleDelete, isLoading } = useSellerProducts();
 
   return (
     <section className="flex flex-col p-8 gap-8">
@@ -48,7 +49,7 @@ const DashboardSection = () => {
           </Link>
         </div>
       </div>
-      {products && (
+      {products && !isLoading ? (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {products.map((product) => (
             <ProductCard
@@ -61,6 +62,12 @@ const DashboardSection = () => {
                 handleDelete(product.id);
               }}
             />
+          ))}
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <ProductCardSkeleton showActions={true} key={i} />
           ))}
         </div>
       )}

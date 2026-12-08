@@ -8,9 +8,10 @@ import {
   BreadcrumbSeparator,
 } from "../ui/breadcrumb";
 import OrderCard from "./OrderCard";
+import OrderCardSkeleton from "./OrderCardSkeleton";
 
 const OrderListSection = () => {
-  const { orders } = useOrders();
+  const { orders, isLoading } = useOrders();
 
   return (
     <section className="flex flex-col p-8 gap-8">
@@ -28,7 +29,7 @@ const OrderListSection = () => {
       <span className="text-sm text-muted-foreground">
         {orders.length} orders
       </span>
-      {orders && (
+      {orders && !isLoading ? (
         <div className="flex flex-col gap-4">
           {orders.map((order) => (
             <OrderCard
@@ -38,6 +39,12 @@ const OrderListSection = () => {
               status={order.status}
               grossAmount={order.grossAmount}
             />
+          ))}
+        </div>
+      ) : (
+        <div className="flex flex-col gap-4">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <OrderCardSkeleton />
           ))}
         </div>
       )}

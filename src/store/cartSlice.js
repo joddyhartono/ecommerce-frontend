@@ -12,11 +12,16 @@ const cartSlice = createSlice({
   initialState: {
     id: null,
     items: [],
+    isLoading: true,
   },
   extraReducers: (builder) => {
+    builder.addCase(fetchCartThunk.pending, (state) => {
+      state.isLoading = true;
+    });
     builder.addCase(fetchCartThunk.fulfilled, (state, action) => {
       state.id = action.payload.id;
       state.items = action.payload.items;
+      state.isLoading = false;
     });
     builder.addCase(addToCartThunk.fulfilled, (state, action) => {
       state.items.push(action.payload);

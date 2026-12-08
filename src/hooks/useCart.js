@@ -10,7 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 const useCart = () => {
   const dispatch = useDispatch();
-  const { id, items } = useSelector((state) => {
+  const { id, items, isLoading } = useSelector((state) => {
     return state.cart;
   });
 
@@ -41,6 +41,7 @@ const useCart = () => {
   return {
     id,
     items,
+    isLoading,
     fetchCart,
     handleAddToCart,
     handleIncrement,

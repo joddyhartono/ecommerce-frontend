@@ -10,9 +10,12 @@ import useCart from "@/hooks/useCart";
 import CartItemList from "@/components/cart/CartItemList";
 import OrderSummary from "@/components/cart/OrderSummary";
 import { useNavigate } from "react-router";
+import OrderSummarySkeleton from "@/components/cart/OrderSummarySkeleton";
+import CartItemSkeleton from "@/components/cart/CartItemSkeleton";
 
 const CartPage = () => {
-  const { items, handleRemove, handleIncrement, handleDecrement } = useCart();
+  const { items, isLoading, handleRemove, handleIncrement, handleDecrement } =
+    useCart();
   const navigate = useNavigate();
 
   const handleClick = () => {
@@ -38,15 +41,27 @@ const CartPage = () => {
       </span>
       <div className="flex flex-col lg:flex-row gap-8">
         <div className="flex-1">
-          <CartItemList
-            items={items}
-            onRemove={handleRemove}
-            onIncrement={handleIncrement}
-            onDecrement={handleDecrement}
-          />
+          {isLoading ? (
+            <div className="flex flex-col gap-4">
+              {Array.from({ length: 3 }, (_, i) => (
+                <CartItemSkeleton key={i} />
+              ))}
+            </div>
+          ) : (
+            <CartItemList
+              items={items}
+              onRemove={handleRemove}
+              onIncrement={handleIncrement}
+              onDecrement={handleDecrement}
+            />
+          )}
         </div>
         <div className="w-full lg:w-80">
-          <OrderSummary items={items} onSubmit={handleClick} />
+          {isLoading ? (
+            <OrderSummarySkeleton />
+          ) : (
+            <OrderSummary items={items} onSubmit={handleClick} />
+          )}
         </div>
       </div>
     </section>

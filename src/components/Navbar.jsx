@@ -115,7 +115,7 @@ const Navbar = () => {
                 to="/products"
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
-                All products
+                All Products
               </Link>
             </div>
           )}
